@@ -3,7 +3,23 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 
+const WHATSAPP_NUMBER = "593997001986"; // mismo número que WhatsAppInfoButton
+
+function trackCta(cta, model) {
+  // GTM lee este evento; el tag GA4 se configura en GTM (hero_cta_click)
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "hero_cta_click", cta, model });
+}
+
+function scrollToQuote() {
+  const target =
+    document.getElementById("quote-form-up") ||
+    document.getElementById("quote-form-down");
+  target?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 export default function VehicleHero({
+  showCtas = false,
   backgroundImage,
   backgroundVideo,
   vehicleName,
@@ -73,6 +89,37 @@ export default function VehicleHero({
               className="object-contain object-center w-[250px] md:w-[350px] lg:w-[400px] h-auto"
               priority
             />
+          </motion.div>
+        )}
+
+        {showCtas && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="mt-8 flex flex-col sm:flex-row items-center gap-3 sm:gap-4"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                trackCta("cotizar", vehicleName);
+                scrollToQuote();
+              }}
+              className="w-56 py-3 bg-white text-black text-sm font-semibold uppercase tracking-wider hover:bg-white/85 transition-colors"
+            >
+              Cotizar
+            </button>
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                `¡Hola! Estoy interesado en agendar un test drive del JETOUR ${vehicleName}`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCta("test_drive", vehicleName)}
+              className="w-56 py-3 border border-white text-white text-center text-sm font-semibold uppercase tracking-wider hover:bg-white hover:text-black transition-colors"
+            >
+              Agendar test drive
+            </a>
           </motion.div>
         )}
 
