@@ -55,6 +55,7 @@ export default function F700Page() {
 
       {hasModules.hero && (
         <VehicleHero
+          showCtas
           backgroundImage={modelPageData.hero.backgroundImage}
           backgroundVideo={modelPageData.hero.backgroundVideo}
           vehicleName={modelPageData.hero.vehicleName}

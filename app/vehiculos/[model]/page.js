@@ -86,6 +86,7 @@ export default async function VehicleModelPage({ params }) {
       {/* Hero Section - Full Screen */}
       {hasModules.hero && (
         <VehicleHero
+          showCtas
           backgroundImage={modelPageData.hero.backgroundImage}
           backgroundVideo={modelPageData.hero.backgroundVideo}
           vehicleName={modelPageData.hero.vehicleName}
