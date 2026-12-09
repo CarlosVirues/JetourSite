@@ -13,7 +13,7 @@ import VehicleColorsNew from "@/components/VehicleColorsNew";
 import Footer from "@/components/Footer";
 import { getPageData, getVehicleModelPageData, isKnownVehicleModel } from "@/lib/page-data";
 import { getVehicleModelPageDataFromSanity } from "@/lib/sanity";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, absoluteUrl, jsonLd, SITE_URL } from "@/lib/seo";
 import { vehicleModels } from "@/lib/vehicle-models";
 import TechnicalSheetButton from "@/components/TechnicalSheetButton";
 import SpecificationsVideo from "@/components/SpecificationsVideo";
@@ -48,6 +48,7 @@ export async function generateMetadata({ params }) {
   return buildMetadata(modelPageData.seo, {
     title: `${name} - JETOUR Ecuador`,
     description: vehicleModels[model]?.description || modelPageData.hero?.vehicleDescription,
+    ogImage: absoluteUrl(modelPageData.hero?.backgroundImage || modelPageData.hero?.logoImage),
   });
 }
 
@@ -85,9 +86,22 @@ export default async function VehicleModelPage({ params }) {
     <div className="min-h-screen bg-black text-white">
       <Header transparent={true} />
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "Car",
+          name: `JETOUR ${modelPageData.hero?.vehicleName || model.toUpperCase()}`,
+          brand: { "@type": "Brand", name: "JETOUR" },
+          image: absoluteUrl(modelPageData.hero?.backgroundImage || modelPageData.hero?.logoImage),
+          url: `${SITE_URL}/vehiculos/${model}`,
+        })}
+      />
+
       {/* Hero Section - Full Screen */}
       {hasModules.hero && (
         <VehicleHero
+          asH1
           showCtas
           backgroundImage={modelPageData.hero.backgroundImage}
           backgroundVideo={modelPageData.hero.backgroundVideo}

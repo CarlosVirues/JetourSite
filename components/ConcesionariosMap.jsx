@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Loader } from "@googlemaps/js-api-loader";
 import { motion, AnimatePresence } from "framer-motion";
+import { jsonLd } from "@/lib/seo";
 
 // Función para obtener datos por defecto si no hay datos de Sanity (FALLBACK - NO SE USA ACTUALMENTE)
 function getDefaultDistributors() {
@@ -379,6 +380,9 @@ export default function ConcesionariosMap({
   // Posventa reusa el componente con la red de talleres; estos textos cambian con el uso.
   emptyText = "No hay datos de concesionarios disponibles.",
   noResultsText = "No se encontraron concesionarios que coincidan con tu búsqueda.",
+  // Solo /concesionarios lo pasa ("AutoDealer"): JSON-LD por local con los datos que ya
+  // muestra la página. Posventa reusa el componente con talleres y no lo pasa.
+  schemaType,
 }) {
   // Si Sanity trae datos, se usan; si viene vacío (concesionariosPage no migrado a Sanity),
   // caemos al listado hardcoded. Concesionarios = deuda técnica (ver MIGRACION-STATUS.md).
@@ -797,6 +801,30 @@ export default function ConcesionariosMap({
   };
 
   return (
+    <>
+    {schemaType && (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(
+          allDistributors.map((d) => ({
+            "@context": "https://schema.org",
+            "@type": schemaType,
+            name: d.name,
+            brand: { "@type": "Brand", name: "JETOUR" },
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: d.address,
+              addressLocality: d.cityName,
+              addressCountry: "EC",
+            },
+            ...((d.mobile || d.phone) && { telephone: d.mobile || d.phone }),
+            ...(d.location?.lat && {
+              geo: { "@type": "GeoCoordinates", latitude: d.location.lat, longitude: d.location.lng },
+            }),
+          }))
+        )}
+      />
+    )}
     <motion.div
       variants={containerVariants}
       initial="hidden"
@@ -1025,5 +1053,6 @@ export default function ConcesionariosMap({
         )}
       </div>
     </motion.div>
+    </>
   );
 }

@@ -2,6 +2,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import AttributionTracker from "@/components/AttributionTracker";
+import { SITE_URL, OG_DEFAULTS, jsonLd } from "@/lib/seo";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -10,8 +11,27 @@ const poppins = Poppins({
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "JETOUR - Drive Your Future",
   description: "Drive Your Future",
+  // "./" se resuelve contra la ruta de cada página: cada una saca su propio canonical.
+  alternates: { canonical: "./" },
+  openGraph: OG_DEFAULTS,
+};
+
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "JETOUR Ecuador",
+  url: SITE_URL,
+  logo: `${SITE_URL}/jetour-logo.png`,
+  brand: { "@type": "Brand", name: "JETOUR" },
+  sameAs: [
+    "https://www.facebook.com/jetourecuador",
+    "https://www.instagram.com/jetourecuador/",
+    "https://www.tiktok.com/@jetour_ec",
+    "https://www.youtube.com/@JetourEcuador",
+  ],
 };
 
 export default function RootLayout({ children }) {
@@ -70,6 +90,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <body className={`${poppins.variable} antialiased overflow-x-hidden`}>
         {/* Captura UTMs/gclid en la primera visita para la atribución hacia Odoo. */}
         <AttributionTracker />
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organizationLd)} />
         {children}
       </body>
     </html>
