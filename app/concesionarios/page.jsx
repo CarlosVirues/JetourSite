@@ -59,6 +59,7 @@ export default async function ConcesionariosPage() {
         <ConcesionariosMap
           title={concesionariosData?.title || "Concesionarios"}
           cities={concesionariosData?.cities || []}
+          schemaType="AutoDealer"
         />
       </section>
 

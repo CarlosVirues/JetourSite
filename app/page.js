@@ -55,7 +55,8 @@ export default async function HomePage() {
         backgroundVideo="https://storage.googleapis.com/xiyimgengine/jetour/video-home-marzo2026.mp4"
         {...sanityData.hero}
         additionalImage="/2026-life-is-a-ride.png"
-        additionalImageAlt="2026 Life is a Ride"
+        additionalImageAlt="JETOUR Ecuador - 2026 Life is a Ride"
+        asH1
       />
 
       {/* Vehicle Showcase Section */}

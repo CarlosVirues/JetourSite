@@ -13,7 +13,8 @@ import VehicleColorsNew from "@/components/VehicleColorsNew";
 import Footer from "@/components/Footer";
 import { getPageData, getVehicleModelPageData, isKnownVehicleModel } from "@/lib/page-data";
 import { getVehicleModelPageDataFromSanity } from "@/lib/sanity";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, absoluteUrl, jsonLd, SITE_URL } from "@/lib/seo";
+import { vehicleModels } from "@/lib/vehicle-models";
 import TechnicalSheetButton from "@/components/TechnicalSheetButton";
 import SpecificationsVideo from "@/components/SpecificationsVideo";
 import VehicleFeatureSlides from "@/components/VehicleFeatureSlides";
@@ -40,12 +41,14 @@ export async function generateMetadata({ params }) {
   const modelPageData = await getModelData(model);
   const name = modelPageData.hero?.vehicleName || model.toUpperCase();
 
-  // 2026-08-12: el bloque `seo` de Sanity manda sobre lo derivado del hero. Mientras esté
-  // vacío —estado inicial de los 10 modelos— devuelve exactamente lo de antes: el título
-  // con la plantilla fija y la descripción tomada del tagline visible del hero.
+  // 2026-08-12: el bloque `seo` de Sanity manda sobre lo derivado del hero.
+  // 2026-12-09: sin `seo`, la descripción vuelve a ser el texto largo de vehicle-models.js
+  // (regresión de 11a46c6, que dejó el tagline del hero de 4 palabras). El tagline queda
+  // solo como último recurso.
   return buildMetadata(modelPageData.seo, {
     title: `${name} - JETOUR Ecuador`,
-    description: modelPageData.hero?.vehicleDescription,
+    description: vehicleModels[model]?.description || modelPageData.hero?.vehicleDescription,
+    ogImage: absoluteUrl(modelPageData.hero?.backgroundImage || modelPageData.hero?.logoImage),
   });
 }
 
@@ -83,9 +86,22 @@ export default async function VehicleModelPage({ params }) {
     <div className="min-h-screen bg-black text-white">
       <Header transparent={true} />
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "Car",
+          name: `JETOUR ${modelPageData.hero?.vehicleName || model.toUpperCase()}`,
+          brand: { "@type": "Brand", name: "JETOUR" },
+          image: absoluteUrl(modelPageData.hero?.backgroundImage || modelPageData.hero?.logoImage),
+          url: `${SITE_URL}/vehiculos/${model}`,
+        })}
+      />
+
       {/* Hero Section - Full Screen */}
       {hasModules.hero && (
         <VehicleHero
+          asH1
           showCtas
           backgroundImage={modelPageData.hero.backgroundImage}
           backgroundVideo={modelPageData.hero.backgroundVideo}

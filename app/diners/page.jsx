@@ -71,7 +71,7 @@ export default function DinersPage() {
           <div className="text-center">
             <div className="text-center">
               <motion.a
-                href="/vehiculo/dashing"
+                href="/vehiculos/dashing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-transparent border-2 border-blue-500 text-white px-8 py-2 rounded-full font-semibold text-lg flex items-center justify-center gap-3 hover:bg-blue-500 hover:text-white transition-all duration-300 w-fit"

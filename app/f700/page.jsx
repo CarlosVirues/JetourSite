@@ -10,6 +10,7 @@ import QuoteForm from "@/components/QuoteForm";
 import Footer from "@/components/Footer";
 import WhatsAppInfoButton from "@/components/WhatsAppInfoButton";
 import { getPageData, getVehicleModelPageData } from "@/lib/page-data";
+import { OG_DEFAULTS, absoluteUrl, jsonLd, SITE_URL } from "@/lib/seo";
 
 // Landing de campaña para el F700 (pickup híbrida). No forma parte todavía del
 // catálogo /vehiculos ni del menú principal — se agrega ahí solo cuando el
@@ -18,9 +19,11 @@ const MODEL = "f700";
 
 export function generateMetadata() {
   const modelPageData = getVehicleModelPageData(MODEL);
+  // F700 no está en lib/vehicle-models.js: su tagline ya es una frase completa.
   return {
     title: `${modelPageData.hero?.vehicleName || "F700"} - JETOUR Ecuador`,
     description: modelPageData.hero?.vehicleDescription,
+    openGraph: { ...OG_DEFAULTS, images: [modelPageData.hero?.backgroundImage || OG_DEFAULTS.images[0]] },
   };
 }
 
@@ -53,8 +56,21 @@ export default function F700Page() {
     <div className="min-h-screen bg-black text-white">
       <Header transparent={true} />
 
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "Car",
+          name: `JETOUR ${modelPageData.hero?.vehicleName || "F700"}`,
+          brand: { "@type": "Brand", name: "JETOUR" },
+          image: absoluteUrl(modelPageData.hero?.backgroundImage),
+          url: `${SITE_URL}/f700`,
+        })}
+      />
+
       {hasModules.hero && (
         <VehicleHero
+          asH1
           showCtas
           backgroundImage={modelPageData.hero.backgroundImage}
           backgroundVideo={modelPageData.hero.backgroundVideo}

@@ -15,7 +15,11 @@ export default function Hero({
   height,
   additionalImage,
   additionalImageAlt,
+  // Solo la home lo activa: envuelve el logo/imagen principal en el <h1> de la página.
+  // Opcional porque otras páginas que usan Hero ya tienen su propio <h1>.
+  asH1 = false,
 }) {
+  const Heading = asH1 ? "h1" : "div";
   // Ajustar altura para móvil si tiene imagen adicional
   const adjustedHeight = additionalImage 
     ? height?.replace('h-96', 'h-screen').replace('h-[500px]', 'h-screen').replace('h-[600px]', 'h-screen').replace('lg:h-[800px]', 'h-screen') 
@@ -79,7 +83,7 @@ export default function Hero({
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mb-20 md:mb-36"
             >
-              <div className="w-[200px] md:w-[280px] lg:w-[350px] xl:w-[400px] mx-auto">
+              <Heading className="w-[200px] md:w-[280px] lg:w-[350px] xl:w-[400px] mx-auto">
                 <Image
                   src={logoUrl}
                   alt={logoAlt || "Logo"}
@@ -88,7 +92,7 @@ export default function Hero({
                   className="w-full h-auto"
                   priority
                 />
-              </div>
+              </Heading>
             </motion.div>
           )}
 
@@ -100,7 +104,7 @@ export default function Hero({
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mb-12 sm:mb-20 md:mb-36 w-full min-w-0"
             >
-              <div className="w-full min-w-0">
+              <Heading className="w-full min-w-0">
                 <Image
                   src={additionalImage}
                   alt={additionalImageAlt || "2026 Life is a Ride"}
@@ -110,7 +114,7 @@ export default function Hero({
                   sizes="(max-width: 767px) 100vw, 680px"
                   priority
                 />
-              </div>
+              </Heading>
             </motion.div>
           ) : subtitle ? (
             <motion.div
