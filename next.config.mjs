@@ -20,6 +20,20 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // URL oficial con www: el dominio sin www servía el mismo sitio (contenido duplicado).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "jetourecuador.com" }],
+        destination: "https://www.jetourecuador.com/:path*",
+        permanent: true,
+      },
+      // /vehiculos nunca tuvo página (404); /vehiculo/<slug> era un link roto en landings.
+      { source: "/vehiculos", destination: "/", permanent: true },
+      { source: "/vehiculo/:slug", destination: "/vehiculos/:slug", permanent: true },
+    ];
+  },
   async rewrites() {
     // Contador Hybrid Month (19-31 oct 2026): se sirve bajo nuestro dominio pero vive
     // en un Cloudflare Worker con Durable Objects (repo contador-hybrid-month).

@@ -13,12 +13,6 @@ export default async function sitemap() {
       changeFrequency: "weekly",
       priority: 1.0,
     },
-    {
-      url: `${baseUrl}/vehiculos`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
     // F700: lanzamiento real confirmado por Jetour (2026-07-30). Entra a mano porque vive
     // en /f700 y no en /vehiculos/[model], así que getAllModels() no lo alcanza.
     {
