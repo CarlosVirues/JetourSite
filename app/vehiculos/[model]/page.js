@@ -14,6 +14,7 @@ import Footer from "@/components/Footer";
 import { getPageData, getVehicleModelPageData, isKnownVehicleModel } from "@/lib/page-data";
 import { getVehicleModelPageDataFromSanity } from "@/lib/sanity";
 import { buildMetadata } from "@/lib/seo";
+import { vehicleModels } from "@/lib/vehicle-models";
 import TechnicalSheetButton from "@/components/TechnicalSheetButton";
 import SpecificationsVideo from "@/components/SpecificationsVideo";
 import VehicleFeatureSlides from "@/components/VehicleFeatureSlides";
@@ -40,12 +41,13 @@ export async function generateMetadata({ params }) {
   const modelPageData = await getModelData(model);
   const name = modelPageData.hero?.vehicleName || model.toUpperCase();
 
-  // 2026-08-12: el bloque `seo` de Sanity manda sobre lo derivado del hero. Mientras esté
-  // vacío —estado inicial de los 10 modelos— devuelve exactamente lo de antes: el título
-  // con la plantilla fija y la descripción tomada del tagline visible del hero.
+  // 2026-08-12: el bloque `seo` de Sanity manda sobre lo derivado del hero.
+  // 2026-12-09: sin `seo`, la descripción vuelve a ser el texto largo de vehicle-models.js
+  // (regresión de 11a46c6, que dejó el tagline del hero de 4 palabras). El tagline queda
+  // solo como último recurso.
   return buildMetadata(modelPageData.seo, {
     title: `${name} - JETOUR Ecuador`,
-    description: modelPageData.hero?.vehicleDescription,
+    description: vehicleModels[model]?.description || modelPageData.hero?.vehicleDescription,
   });
 }
 
