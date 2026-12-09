@@ -28,7 +28,11 @@ export default function VehicleHero({
   logoImage,
   logoAlt,
   highlights,
+  // Solo /vehiculos/[model] y /f700 lo activan: el logo del modelo es el <h1> de la página.
+  // Las landings de campaña que reusan este hero ya tienen su propio <h1>.
+  asH1 = false,
 }) {
+  const LogoWrapper = asH1 ? motion.h1 : motion.div;
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -75,7 +79,7 @@ export default function VehicleHero({
       >
         {/* Vehicle Logo - Centered */}
         {logoImage && (
-          <motion.div
+          <LogoWrapper
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -83,13 +87,13 @@ export default function VehicleHero({
           >
             <Image
               src={logoImage}
-              alt={logoAlt || `${vehicleName} Logo`}
+              alt={asH1 ? `JETOUR ${vehicleName}` : logoAlt || `${vehicleName} Logo`}
               width={400}
               height={400}
               className="object-contain object-center w-[250px] md:w-[350px] lg:w-[400px] h-auto"
               priority
             />
-          </motion.div>
+          </LogoWrapper>
         )}
 
         {showCtas && (
